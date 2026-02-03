@@ -5,7 +5,6 @@
 | __Main:__ Task            | `Task`+`bool` | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/task`            | ❌ | ✅ | ✅ | ✅ | [Task](Tasks) to run, mouse start side (westOfGoal = 0, eastOfGoal = 1) |
 | __Main:__ Command         | `Command`     | 1    | `00000001-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/command`         | ❌ | ❌ | ❌ | ❌ | [Command](Commands) to run on the robot (simple stuff, usually instant) |
 | __Main:__ Song            | `Song`        | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/song`            | ❌ | ❌ | ❌ | ❌ | [Song](Songs) to play |
-| __Vision:__ Calibrate     | `bool`        | 1    | `0000000C-8E22-4541-9D4C-21EDAE82ED19` | `/client/vision/calibrate`     | ❌ | ✅ | ✅ | ✅ | Signal to calibrate IR sensors |
 | __Drive:__ PID            | `float[6]`    | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/pid`            | ❌ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values |
 | __Drive:__ Chassis Speeds | `float[2]`    | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/chassis_speeds` | ❌ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
 
@@ -16,6 +15,7 @@
 | __Main:__ Task            | `Task`+`bool`             | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/task`             | ❌ | ✅ | ✅ | ✅ | [Task](Tasks) to run, mouse start side |
 | __Main:__ Error Code      | `int`+`uint8_t`+`uint8_t` | 6    | `00000002-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/error`            | ❌ | ❌ | ❌ | ❌ | Timestamp of error, [Error Category](Errors), [Error Code](Errors) |
 | __Main:__ Song            | `Song`                    | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/song`             | ❌ | ❌ | ❌ | ❌ | [Song](Songs) that is currently playing |
+| __Main:__ Status          | `StatusTopic`+`uint8_t`   | 2    | `00000004-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/status`           | ❌ | ✅ | ✅ | ✅ | [Status Topic](Status Topics), status value |
 | __Vision:__ Raw Readings  | `float[4]`                | 16   | `0000000A-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/raw_readings`   | ❌ | ✅ | ✅ | ✅ | Raw sensor readings from the 4 ir sensors (right to left) |
 | __Vision:__ Distances     | `float[4]`                | 16   | `0000000B-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/distances`      | ❌ | ✅ | ✅ | ✅ | Calculated distances from the 4 ir sensors (right to left) |
 | __Vision:__ Calibrate     | `bool`                    | 1    | `0000000C-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/is_calibrated`  | ❌ | ✅ | ✅ | ✅ | Is calibrated |
@@ -59,7 +59,7 @@
 | Command        | `00000001-8E22-4541-9D4C-21EDAE82ED19` | Write          | `uint8_t`      | 1    |
 | Error          | `00000002-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `uint8_t[6]`   | 6    |
 | Song           | `00000003-8E22-4541-9D4C-21EDAE82ED19` | Write & Notify | `uint8_t`      | 1    |
-|                | `00000004-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
+| Status         | `00000004-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `uint8_t[2]`   | 2    |
 |                | `00000005-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 |                | `00000006-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 |                | `00000007-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
@@ -72,7 +72,7 @@
 |----------------|----------------------------------------|----------------|----------------|------|
 | Raw Readings   | `0000000A-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `float[4]`     | 16   |
 | Distances      | `0000000B-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `float[4]`     | 16   |
-| Calibrate      | `0000000C-8E22-4541-9D4C-21EDAE82ED19` | Write & Notify | `bool`         | 1    |
+|                | `0000000C-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 |                | `0000000D-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 |                | `0000000E-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 
