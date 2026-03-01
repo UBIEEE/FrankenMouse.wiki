@@ -2,10 +2,10 @@
 
 | Topic Name                | Data Type     | Size | BLE Char UUID                          | ROS2 Topic                     | CLI Impl? | Dashboard Impl? | V3 Impl? | V2 Impl? | Notes |
 |---------------------------|---------------|------|----------------------------------------|--------------------------------|-----------|-----------------|----------|----------|-------|
-| __Main:__ Task            | `Task`+`bool` | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/task`            | ❌ | ✅ | ✅ | ✅ | [Task](Tasks) to run, mouse start side (westOfGoal = 0, eastOfGoal = 1) |
-| __Main:__ Command         | `Command`     | 1    | `00000001-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/command`         | ❌ | ❌ | ❌ | ❌ | [Command](Commands) to run on the robot (simple stuff, usually instant) |
+| __Main:__ Task            | `Task`+`bool` | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/task`            | ❌ | ✅ | ✅ | ✅ | [Task](Tasks) to run and mouse start side (westOfGoal = 0, eastOfGoal = 1) |
+| __Main:__ Command         | `Command`     | 1    | `00000001-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/command`         | ❌ | ❌ | ❌ | ❌ | [Command](Commands) to run on the robot (simple stuff, usually instant. Longer things should be tasks) |
 | __Main:__ Song            | `Song`        | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/song`            | ❌ | ❌ | ❌ | ❌ | [Song](Songs) to play |
-| __Drive:__ PID            | `float[6]`    | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/pid`            | ❌ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values |
+| __Drive:__ PID            | `float[6]`    | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/pid`            | ❌ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values. If individual values are -1, they are ignored |
 | __Drive:__ Chassis Speeds | `float[2]`    | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/chassis_speeds` | ❌ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
 
 ## Output Topics (From Robot)
