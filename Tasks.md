@@ -13,24 +13,27 @@
 | 3      | Maze Fast Solve        | Solve the maze as fast as possible using previous search data |
 | 4-10   | _Reserved_             ||
 
-## Test Drive Tasks (11-20)
+## Test Drive Tasks (11-40)
 
-| Number | Task Name                                 | Description |
-|--------|-------------------------------------------|-------------|
-| 11     | Test Drive Straight                       | Drive straight for 2 cell lengths |
-| 12     | Test Drive Left Turn                      | Make a left turn |
-| 13     | Test Drive Right Turn                     | Make a right turn |
-| 14     | Test Drive 180˚ Turn                      | Turn 180 degrees in place |
-| 15     | Test Gyro                                 | Maintain a rotational velocity of 0 deg/s using the gyro |
-| 16     | Test Drive Straight with Vision Alignment | Drive straight while staying centered between maze walls |
-| 17-20  | _Reserved_                                | |
+| Number | Task Name                                                 | Description |
+|--------|-----------------------------------------------------------|-------------|
+| 11     | Straight from back wall to sense spot                     | |
+| 12     | Straight one cell                                         | |
+| 13     | Turn right from sense spot to sense spot                  | |
+| 14     | Turn left from sense spot to sense spot                   | |
+| 15     | Turn right in place                                       | |
+| 16     | Turn left in place                                        | |
+| 17     | Turn 180˚ in place                                        | |
+| 18     | Test gyro                                                 | Maintain a rotational velocity of 0 deg/s |
+| 19     | Straight four cells from back wall, with vision alignment | |
+| 20-40  | _Reserved_                                                | |
 
-## Manual Control Tasks (21-30)
+## Manual Control Tasks (41-50)
 
 | Number | Task Name                     | Description |
 |--------|-------------------------------|-------------|
-| 21     | Manual Control Chassis Speeds | Control the robot with provided chassis speeds (from [Feedback](Feedback-Topics)) |
-| 22-30  | _Reserved_                    | |
+| 41     | Manual Control Chassis Speeds | Control the robot with provided chassis speeds (from [Feedback](Feedback-Topics)) |
+| 42-50  | _Reserved_                    | |
 
 ## Other (128-255)
 
