@@ -19,7 +19,7 @@
 | __Vision:__ Raw Readings  | `float[4]`                | 16   | `0000000A-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/raw_readings`   | ❌ | ✅ | ✅ | ✅ | Raw sensor readings from the 4 ir sensors (right to left) |
 | __Vision:__ Distances     | `float[4]`                | 16   | `0000000B-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/distances`      | ❌ | ✅ | ✅ | ✅ | Calculated distances from the 4 ir sensors (right to left) |
 | __Vision:__ Calibrate     | `bool`                    | 1    | `0000000C-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/is_calibrated`  | ❌ | ✅ | ✅ | ✅ | Is calibrated |
-| __Drive:__ Motor Data     | `float[7]`                | 28   | `0000000F-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/motors`          | ❌ | ✅ | ✅ | ✅ | L Pos, L Vel, R Pos, R Vel, X Pos, Y Pos, Theta |
+| __Drive:__ Motor Data     | `float[6]`                | 28   | `0000000F-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/motors`          | ❌ | ✅ | ✅ | ✅ | L Pos, L Vel, R Pos, R Vel, L Enc, R Enc |
 | __Drive:__ IMU Data       | `float[6]`                | 24   | `00000010-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/imu`             | ❌ | ✅ | ✅ | ✅ | X Vel, Y Vel, Z Vel, X Accel, Y Accel, Z Accel |
 | __Drive:__ PID            | `float[6]`                | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/pid`             | ❌ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values |
 | __Drive:__ Chassis Speeds | `float[2]`                | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/chassis_speeds`  | ❌ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
@@ -80,7 +80,7 @@
 
 | Char Name      | UUID                                   | Properties     | Data Type      | Size |
 |----------------|----------------------------------------|----------------|----------------|------|
-| Motor Data     | `0000000F-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `float[7]`     | 28   |
+| Motor Data     | `0000000F-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `float[6]`     | 24   |
 | IMU Data       | `00000010-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `float[6]`     | 24   |
 | PID            | `00000011-8E22-4541-9D4C-21EDAE82ED19` | Write & Notify | `float[6]`     | 24   |
 | Chassis Speeds | `00000012-8E22-4541-9D4C-21EDAE82ED19` | Write & Notify | `float[2]`     | 8    |
