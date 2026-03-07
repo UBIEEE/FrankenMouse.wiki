@@ -28,7 +28,7 @@
 | 19     | Straight four cells from back wall, with vision alignment | |
 | 20-40  | _Reserved_                                                | |
 
-## Manual Control Tasks (41-50)
+## Other Tasks (41-50)
 
 | Number | Task Name                     | Description |
 |--------|-------------------------------|-------------|
@@ -36,7 +36,7 @@
 | 42     | Idle                          | A task that does nothing. For testing. |
 | 42-50  | _Reserved_                    | |
 
-## Other (128-255)
+## Internal Tasks (128-255)
 
 These tasks are used internally. Should not be set remotely.
 
