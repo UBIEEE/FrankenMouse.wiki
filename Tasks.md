@@ -33,6 +33,7 @@
 | Number | Task Name                     | Description |
 |--------|-------------------------------|-------------|
 | 41     | Manual Control Chassis Speeds | Control the robot with provided chassis speeds (from [Feedback](Feedback-Topics)) |
+| 42     | Idle                          | A task that does nothing. For testing. |
 | 42-50  | _Reserved_                    | |
 
 ## Other (128-255)
