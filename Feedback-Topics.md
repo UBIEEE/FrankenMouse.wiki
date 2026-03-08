@@ -2,29 +2,29 @@
 
 | Topic Name                | Data Type     | Size | BLE Char UUID                          | ROS2 Topic                     | CLI Impl? | Dashboard Impl? | V3 Impl? | V2 Impl? | Notes |
 |---------------------------|---------------|------|----------------------------------------|--------------------------------|-----------|-----------------|----------|----------|-------|
-| __Main:__ Task            | `Task`+`bool` | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/task`            | ❌ | ✅ | ✅ | ✅ | [Task](Tasks) to run and mouse start side (westOfGoal = 0, eastOfGoal = 1) |
-| __Main:__ Command         | `Command`     | 1    | `00000001-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/command`         | ❌ | ❌ | ❌ | ❌ | [Command](Commands) to run on the robot (simple stuff, usually instant. Longer things should be tasks) |
-| __Main:__ Song            | `Song`        | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/song`            | ❌ | ❌ | ❌ | ❌ | [Song](Songs) to play |
-| __Drive:__ PID            | `float[6]`    | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/pid`            | ❌ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values. If individual values are -1, they are ignored |
-| __Drive:__ Chassis Speeds | `float[2]`    | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/chassis_speeds` | ❌ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
+| __Main:__ Task            | `Task`+`bool` | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/task`            | ✅ | ✅ | ✅ | ✅ | [Task](Tasks) to run and mouse start side (westOfGoal = 0, eastOfGoal = 1) |
+| __Main:__ Command         | `Command`     | 1    | `00000001-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/command`         | ✅ | ✅ | ✅ | ✅ | [Command](Commands) to run on the robot (simple stuff, usually instant. Longer things should be tasks) |
+| __Main:__ Song            | `Song`        | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/client/main/song`            | ✅ | ✅ | ✅ | ✅ | [Song](Songs) to play |
+| __Drive:__ PID            | `float[6]`    | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/pid`            | ✅ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values. If individual values are -1, they are ignored |
+| __Drive:__ Chassis Speeds | `float[2]`    | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/client/drive/chassis_speeds` | ✅ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
 
 ## Output Topics (From Robot)
 
 | Topic Name                | Data Type                 | Size | BLE Char UUID                          | ROS2 Topic                     | CLI Impl? | Dashboard Impl? | V3 Impl? | V2 Impl? | Notes |
 |---------------------------|---------------------------|------|----------------------------------------|--------------------------------|-----------|-----------------|----------|----------|-------|
-| __Main:__ Task            | `Task`+`bool`             | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/task`             | ❌ | ✅ | ✅ | ✅ | [Task](Tasks) to run, mouse start side |
-| __Main:__ Error Code      | `int`+`uint8_t`+`uint8_t` | 6    | `00000002-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/error`            | ❌ | ❌ | ❌ | ❌ | Timestamp of error, [Error Category](Errors), [Error Code](Errors) |
-| __Main:__ Song            | `Song`                    | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/song`             | ❌ | ❌ | ❌ | ❌ | [Song](Songs) that is currently playing |
-| __Main:__ Status          | `StatusTopic`+`uint8_t`   | 2    | `00000004-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/status`           | ❌ | ✅ | ✅ | ✅ | [Status Topic](Status Topics), status value |
-| __Vision:__ Raw Readings  | `float[4]`                | 16   | `0000000A-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/raw_readings`   | ❌ | ✅ | ✅ | ✅ | Raw sensor readings from the 4 ir sensors (right to left) |
-| __Vision:__ Distances     | `float[4]`                | 16   | `0000000B-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/distances`      | ❌ | ✅ | ✅ | ✅ | Calculated distances from the 4 ir sensors (right to left) |
-| __Vision:__ Calibrate     | `bool`                    | 1    | `0000000C-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/is_calibrated`  | ❌ | ✅ | ✅ | ✅ | Is calibrated |
-| __Drive:__ Motor Data     | `float[6]`                | 28   | `0000000F-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/motors`          | ❌ | ✅ | ✅ | ✅ | L Pos, L Vel, R Pos, R Vel, L Enc, R Enc |
-| __Drive:__ IMU Data       | `float[6]`                | 24   | `00000010-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/imu`             | ❌ | ✅ | ✅ | ✅ | X Vel, Y Vel, Z Vel, X Accel, Y Accel, Z Accel |
-| __Drive:__ PID            | `float[6]`                | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/pid`             | ❌ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values |
-| __Drive:__ Chassis Speeds | `float[2]`                | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/chassis_speeds`  | ❌ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
-| __Maze:__ Cell            | `Coordinate`+`Cell`       | 2    | `00000015-8E22-4541-9D4C-21EDAE82ED19` | `/robot/maze/cell`             | ❌ | ❌ | ❌ | ❌ | Cell position, cell data |
-| __Maze:__ Coordinates     | `Coordinate`              | 1    | `00000016-8E22-4541-9D4C-21EDAE82ED19` | `/robot/maze/coordinates`      | ❌ | ❌ | ❌ | ❌ | Maze coordinates of the robot |
+| __Main:__ Task            | `Task`+`bool`             | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/task`             | ✅ | ✅ | ✅ | ✅ | [Task](Tasks) to run, mouse start side |
+| __Main:__ Error Code      | `int`+`uint8_t`+`uint8_t` | 6    | `00000002-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/error`            | ✅ | ✅ | ✅ | ✅ | Timestamp of error, [Error Category](Errors), [Error Code](Errors) |
+| __Main:__ Song            | `Song`                    | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/song`             | ✅ | ✅ | ✅ | ✅ | [Song](Songs) that is currently playing |
+| __Main:__ Status          | `StatusTopic`+`uint8_t`   | 2    | `00000004-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/status`           | ✅ | ✅ | ✅ | ✅ | [Status Topic](Status Topics), status value |
+| __Vision:__ Raw Readings  | `float[4]`                | 16   | `0000000A-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/raw_readings`   | ✅ | ✅ | ✅ | ✅ | Raw sensor readings from the 4 ir sensors (right to left) |
+| __Vision:__ Distances     | `float[4]`                | 16   | `0000000B-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/distances`      | ✅ | ✅ | ✅ | ✅ | Calculated distances from the 4 ir sensors (right to left) |
+| __Vision:__ Calibrate     | `bool`                    | 1    | `0000000C-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/is_calibrated`  | ✅ | ✅ | ✅ | ✅ | Is calibrated |
+| __Drive:__ Motor Data     | `float[6]`                | 28   | `0000000F-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/motors`          | ✅ | ✅ | ✅ | ✅ | L Pos, L Vel, R Pos, R Vel, L Enc, R Enc |
+| __Drive:__ IMU Data       | `float[6]`                | 24   | `00000010-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/imu`             | ✅ | ✅ | ✅ | ✅ | X Vel, Y Vel, Z Vel, X Accel, Y Accel, Z Accel |
+| __Drive:__ PID            | `float[6]`                | 24   | `00000011-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/pid`             | ✅ | ✅ | ✅ | ✅ | Translational PID values, Rotational PID values |
+| __Drive:__ Chassis Speeds | `float[2]`                | 8    | `00000012-8E22-4541-9D4C-21EDAE82ED19` | `/robot/drive/chassis_speeds`  | ✅ | ✅ | ✅ | ✅ | Linear velocity, Angular velocity |
+| __Maze:__ Cell            | `Coordinate`+`Cell`       | 2    | `00000015-8E22-4541-9D4C-21EDAE82ED19` | `/robot/maze/cell`             | ✅ | ✅ | ✅ | ✅ | Cell position, cell data. Sending a position of -1 tells the client to clear all previous sent maze data |
+| __Maze:__ Coordinates     | `Coordinate`              | 1    | `00000016-8E22-4541-9D4C-21EDAE82ED19` | `/robot/maze/coordinates`      | ✅ | ✅ | ✅ | ✅ | Maze coordinates of the robot |
 
 ## Simulation - Input Topics (To Robot)
 
