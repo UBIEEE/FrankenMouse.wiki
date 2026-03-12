@@ -15,7 +15,6 @@
 | __Main:__ Task            | `Task`+`bool`             | 2    | `00000000-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/task`             | ✅ | ✅ | ✅ | ✅ | [Task](Tasks) to run, mouse start side |
 | __Main:__ Error Code      | `int`+`uint8_t`+`uint8_t` | 6    | `00000002-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/error`            | ✅ | ✅ | ✅ | ✅ | Timestamp of error, [Error Category](Errors), [Error Code](Errors) |
 | __Main:__ Song            | `Song`                    | 1    | `00000003-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/song`             | ✅ | ✅ | ✅ | ✅ | [Song](Songs) that is currently playing |
-| __Main:__ Status          | `StatusTopic`+`uint8_t`   | 2    | `00000004-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/status`           | ✅ | ✅ | ✅ | ✅ | [Status Topic](Status Topics), status value |
 | __Main:__ Battery Voltage | `float`                   | 4    | `00000005-8E22-4541-9D4C-21EDAE82ED19` | `/robot/main/battery_voltage`  | 
 | __Vision:__ Raw Readings  | `float[4]`                | 16   | `0000000A-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/raw_readings`   | ✅ | ✅ | ✅ | ✅ | Raw sensor readings from the 4 ir sensors (right to left) |
 | __Vision:__ Distances     | `float[4]`                | 16   | `0000000B-8E22-4541-9D4C-21EDAE82ED19` | `/robot/vision/distances`      | ✅ | ✅ | ✅ | ✅ | Calculated distances from the 4 ir sensors (right to left) |
@@ -61,7 +60,7 @@
 | Command         | `00000001-8E22-4541-9D4C-21EDAE82ED19` | Write          | `uint8_t`      | 1    |
 | Error           | `00000002-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `uint8_t[6]`   | 6    |
 | Song            | `00000003-8E22-4541-9D4C-21EDAE82ED19` | Write & Notify | `uint8_t`      | 1    |
-| Status          | `00000004-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `uint8_t[2]`   | 2    |
+|                 | `00000004-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 | Battery Voltage | `00000005-8E22-4541-9D4C-21EDAE82ED19` | Notify         | `float`        | 4    |
 |                 | `00000006-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
 |                 | `00000007-8E22-4541-9D4C-21EDAE82ED19` |                |                |      |
