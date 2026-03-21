@@ -27,7 +27,9 @@
 | 17     | Turn 180˚ in place                                        | |
 | 18     | Test gyro                                                 | Maintain a rotational velocity of 0 deg/s |
 | 19     | Straight four cells from back wall, with vision alignment | |
-| 20-40  | _Reserved_                                                | |
+| 20     | Set motors to raw speed (20%)                             | |
+| 21     | Drive forward at 200 mm/s                                 | |
+| 22-40  | _Reserved_                                                | |
 
 ## Other Tasks (41-50)
 
