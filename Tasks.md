@@ -8,11 +8,15 @@
 
 | Number | Task Name              | Description |
 |--------|------------------------|-------------|
-| 1      | Maze Search            | Search to the center of the maze, then back to the start, with smooth movements |
-| 2      | Maze Slow Solve        | Solve the maze with the same control method as Search Mode using previous search data |
-| 3      | Maze Fast Solve        | Solve the maze as fast as possible using previous search data |
-| 4      | Maze Search (w/ Start+Stop Motion | Search to the center of the maze, then back to the start, with start+stop movements |
-| 4-10   | _Reserved_             ||
+| 1      | Maze Search            | Search to the center of the maze then back to the start, with smooth movements |
+| 2      | Maze Slow Solve        | Solve the maze at a slow speed |
+| 3      | Maze Fast Solve        | Solve the maze at a fast speed |
+| 4      | Maze Search (w/ Start+Stop Motion) | Search to the center of the maze then back to the start, with start+stop movements |
+| 5      | Maze Search (two times) | Search to the center of the maze, to outside the start, to the center, and back to the start |
+| 6      | Maze Search (two times) (w/ Start+Stop Motion) | Search to the center of the maze, to outside the start, to the center, and back to the start, with start+stop movements |
+| 7      | Maze Solve by Search Navigation | Solve the maze using search navigation |
+| 8      | Maze Solve by Search Navigation (w/ Start+Stop Motion) | Solve the maze using search navigation, with start+stop movements |
+| 9-10   | _Reserved_             ||
 
 ## Test Drive Tasks (11-40)
 
